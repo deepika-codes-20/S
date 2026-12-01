@@ -1,3 +1,4 @@
+```python
 """Create or update the production administrator account.
 
 Run from the project root. The DATABASE_URL is entered at runtime so
@@ -11,8 +12,6 @@ from getpass import getpass
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from werkzeug.security import generate_password_hash
-from backend.app import create_app
-from backend.app.models import db, User
 
 
 EMAIL_RE = re.compile(r'^[^\s@]+@[^\s@]+\.[^\s@]+$')
@@ -26,8 +25,12 @@ def main():
         print("DATABASE_URL is required.")
         return
 
-    # Set this before create_app() so Config uses the production database.
+    # Set this BEFORE importing the Flask app so Config uses Neon.
     os.environ["DATABASE_URL"] = database_url
+
+    # Import only after DATABASE_URL has been set.
+    from backend.app import create_app
+    from backend.app.models import db, User
 
     name = input("Administrator full name: ").strip()
     email = input("Administrator email: ").strip().lower()
@@ -107,3 +110,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+```
